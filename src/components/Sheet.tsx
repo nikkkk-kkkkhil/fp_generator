@@ -78,7 +78,26 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
       >
         {/* ── A. emblem + faculty + course ─────────────────────────── */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <Crest size={174} logo={logo} />
+          
+<div style={{ width: "100%", marginBottom: "3mm" }}>
+  <FitText
+    base={27}
+    min={18}
+    style={{
+      fontFamily: COND,
+      fontWeight: 700,
+      textAlign: "center",
+      letterSpacing: "0.12em",
+      textTransform: "uppercase",
+      color: INK,
+    }}
+  >
+    UNIVERSITY OF LUCKNOW
+  </FitText>
+</div>
+
+<Crest size={174} logo={logo} />
+
 
           <div style={{ marginTop: "7mm", width: "100%" }}>
             <FitText

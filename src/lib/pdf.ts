@@ -1,53 +1,108 @@
-import html2pdf from "html2pdf.js";
+
+import html2canvas from "html2canvas";
+import { jsPDF } from "jspdf";
+
+const SHEET_W = 793.7;
+const SHEET_H = 1122.5;
 
 /**
- * Export the A4 sheet exactly as shown: portrait A4, margin 0, no blank
- * trailing page, no cropping.
+ * Export the A4 sheet as a single-page PDF.
+ * Waits for fonts and images before capturing the page.
  */
-export async function exportPdf(element: HTMLElement, filename: string): Promise<void> {
-  const scaled = Array.from(document.querySelectorAll<HTMLElement>(".sheet-scale"));
-  const backup = scaled.map((el) => el.getAttribute("style") ?? "");
-  scaled.forEach((el) => {
-    el.style.transform = "none";
-    el.style.width = "210mm";
-    el.style.height = "297mm";
-  });
+export async function exportPdf(
+  element: HTMLElement,
+  filename: string
+): Promise<void> {
+  const scaled = Array.from(
+    document.querySelectorAll<HTMLElement>(".sheet-scale")
+  );
+
+  const backup = scaled.map((el) => el.getAttribute("style"));
 
   try {
-    const worker = html2pdf()
-      .set({
-        margin: 0,
-        filename,
-        image: { type: "jpeg", quality: 0.985 },
-        enableLinks: false,
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: "#ffffff",
-          logging: false,
-          scrollX: 0,
-          scrollY: 0,
-        },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: [] },
-      } as never)
-      .from(element)
-      .toPdf();
+    // Remove preview scaling before capturing.
+    scaled.forEach((el) => {
+      el.style.transform = "none";
+      el.style.transformOrigin = "top left";
+      el.style.width = `${SHEET_W}px`;
+      el.style.height = `${SHEET_H}px`;
+    });
 
-    const pdf = (await worker.get("pdf")) as {
-      internal: { getNumberOfPages?: () => number };
-      getNumberOfPages?: () => number;
-      deletePage: (n: number) => void;
-      save: (name?: string) => void;
-    };
+    // Wait for custom fonts.
+    if (document.fonts?.ready) {
+      await document.fonts.ready;
+    }
 
-    const pages = pdf.internal?.getNumberOfPages?.() ?? pdf.getNumberOfPages?.() ?? 1;
-    for (let p = pages; p > 1; p--) pdf.deletePage(p);
+    // Wait for images to load.
+    const images = Array.from(element.querySelectorAll("img"));
+
+    await Promise.all(
+      images.map(async (img) => {
+        if (!img.complete) {
+          await new Promise<void>((resolve) => {
+            img.addEventListener("load", () => resolve(), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+          });
+        }
+
+        if (img.decode) {
+          await img.decode().catch(() => undefined);
+        }
+      })
+    );
+
+    // Allow the browser to finish layout and painting.
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
+
+    // Capture the complete A4 page.
+    const canvas = await html2canvas(element, {
+      scale: 2,
+      width: SHEET_W,
+      height: SHEET_H,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: "#ffffff",
+      logging: false,
+      scrollX: 0,
+      scrollY: 0,
+    });
+
+    // Create a single-page A4 PDF.
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+      compress: true,
+    });
+
+    const imageData = canvas.toDataURL("image/jpeg", 0.98);
+
+    pdf.addImage(
+      imageData,
+      "JPEG",
+      0,
+      0,
+      210,
+      297,
+      undefined,
+      "FAST"
+    );
 
     pdf.save(filename);
+
   } finally {
-    scaled.forEach((el, i) => el.setAttribute("style", backup[i]));
+    // Restore the original preview styles.
+    scaled.forEach((el, i) => {
+      if (backup[i] === null) {
+        el.removeAttribute("style");
+      } else {
+        el.setAttribute("style", backup[i]!);
+      }
+    });
   }
 }
 

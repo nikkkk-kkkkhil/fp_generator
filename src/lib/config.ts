@@ -60,8 +60,8 @@ export function suggestSession(d = new Date()): string {
 }
 
 export const DEFAULTS: PageData = {
-  studentName: "Aarav Sharma",
-  rollNumber: "23105101001",
+  studentName: "Your name",
+  rollNumber: "23105101000",
   teacherName: "Prof. R. K. Verma",
   subjectName: "Data Structure Lab",
   labName: "",

@@ -13,13 +13,14 @@ import {
   type PageData,
 } from "./lib/config";
 import { exportPdf, printSheet } from "./lib/pdf";
+import lu_logo from "./assets/LU_Logo-JPG_100220.jpg";
 
 const SHEET_W = 793.7; // 210mm @96dpi
 const SHEET_H = 1122.5; // 297mm @96dpi
 
 export default function App() {
   const [d, setD] = useState<PageData>(() => loadStored() ?? DEFAULTS);
-  const [logo, setLogo] = useState<string | null>(() => loadLogo());
+  const [logo, setLogo] = useState<string | null>(() => loadLogo() ?? lu_logo);
   const [busy, setBusy] = useState(false);
   const [pressing, setPressing] = useState(false);
   const [status, setStatus] = useState("Live preview");
