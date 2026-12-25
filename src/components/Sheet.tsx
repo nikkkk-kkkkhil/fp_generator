@@ -40,7 +40,7 @@ function Lines({
 }
 
 export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
-  const heading = courseHeading(d);
+  const heading = courseHeading(d).trim();
   const isClassic = d.template === "classic";
 
   return (
@@ -130,22 +130,24 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
             </FitText>
           </div>
 
-          <div style={{ marginTop: "5mm", width: "100%" }}>
-            <FitText
-              base={isClassic ? 56 : 44}
-              min={20}
-              style={{
-                fontFamily: isClassic ? DISPLAY : BODY,
-                fontWeight: isClassic ? 900 : 700,
-                textAlign: "center",
-                letterSpacing: isClassic ? "0.01em" : "0.05em",
-                lineHeight: 1.14,
-                color: INK,
-              }}
-            >
-              {heading || "COURSE"}
-            </FitText>
-          </div>
+          {heading && (
+            <div style={{ marginTop: "5mm", width: "100%" }}>
+              <FitText
+                base={isClassic ? 56 : 44}
+                min={20}
+                style={{
+                  fontFamily: isClassic ? DISPLAY : BODY,
+                  fontWeight: isClassic ? 900 : 700,
+                  textAlign: "center",
+                  letterSpacing: isClassic ? "0.01em" : "0.05em",
+                  lineHeight: 1.14,
+                  color: INK,
+                }}
+              >
+                {heading}
+              </FitText>
+            </div>
+          )}
         </div>
 
         <div style={{ flex: "0 0 auto", flexGrow: 0.7 }} />

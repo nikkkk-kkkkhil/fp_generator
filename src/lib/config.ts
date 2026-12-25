@@ -1,4 +1,3 @@
-
 export interface PageData {
   universityName: string;
   studentName: string;
@@ -9,6 +8,8 @@ export interface PageData {
   subjectCode: string;
   course: string;
   branch: string;
+  courseCustom: string;
+  branchCustom: string;
   section: string;
   batch: string;
   faculty: string;
@@ -18,13 +19,35 @@ export interface PageData {
 }
 
 export const COURSES = [
-  "B.Tech", "BCA", "BBA", "B.Sc", "B.A", "B.Com",
-  "LL.B", "B.Pharm", "B.Ed", "MCA", "M.Tech", "M.Sc", "M.B.A",
+  "B.Tech",
+  "BCA",
+  "BBA",
+  "B.Sc",
+  "B.A",
+  "B.Com",
+  "LL.B",
+  "B.Pharm",
+  "B.Ed",
+  "MCA",
+  "M.Tech",
+  "M.Sc",
+  "M.B.A",
+  "Other",
 ];
 
 export const BRANCHES = [
-  "CSE", "IT", "ECE", "EE", "ME", "CE", "CS",
-  "AI & DS", "BCA", "Commerce", "Arts", "N/A",
+  "CSE",
+  "IT",
+  "ECE",
+  "EE",
+  "ME",
+  "CE",
+  "CS",
+  "AI & DS",
+  "BCA",
+  "Commerce",
+  "Arts",
+  "Other",
 ];
 
 export function suggestSession(d = new Date()): string {
@@ -45,6 +68,8 @@ export const DEFAULTS: PageData = {
   subjectCode: "",
   course: "B.Tech",
   branch: "CSE",
+  courseCustom: "",
+  branchCustom: "",
   batch: "P2",
   section: "2",
   faculty: "Faculty of Engineering and Technology",
@@ -61,7 +86,11 @@ export const EMPTY_PERSON: PageData = {
 };
 
 export function courseHeading(d: PageData): string {
-  return [d.course, d.branch, d.section, d.batch]
+  const course = d.course === "Other" ? d.courseCustom : d.course;
+
+  const branch = d.branch === "Other" ? d.branchCustom : d.branch;
+
+  return [course, branch, d.section, d.batch]
     .map((s) => (s || "").trim())
     .filter(Boolean)
     .join(" ")
@@ -136,10 +165,7 @@ export function readLogoFile(file: File): Promise<string> {
       img.onload = () => {
         try {
           const max = 640;
-          const scale = Math.min(
-            1,
-            max / Math.max(img.width, img.height)
-          );
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
 
           if (scale === 1 && src.length < 400_000) {
             return resolve(src);
@@ -157,12 +183,7 @@ export function readLogoFile(file: File): Promise<string> {
           const hasAlpha =
             file.type === "image/png" || file.type === "image/webp";
 
-          resolve(
-            canvas.toDataURL(
-              hasAlpha ? "image/png" : "image/jpeg",
-              0.9
-            )
-          );
+          resolve(canvas.toDataURL(hasAlpha ? "image/png" : "image/jpeg", 0.9));
         } catch {
           resolve(src);
         }

@@ -242,21 +242,62 @@ export function FormPanel(p: Props) {
         </div>
 
         <SectionTitle n="04">Course</SectionTitle>
+
         <div className="grid grid-cols-2 gap-x-4 gap-y-4">
-          <Picker
-            id="course"
-            label="Course"
-            value={d.course}
-            options={COURSES}
-            onChange={(v) => onChange({ course: v })}
-          />
-          <Picker
-            id="branch"
-            label="Branch"
-            value={d.branch}
-            options={branchOptions}
-            onChange={(v) => onChange({ branch: v })}
-          />
+          <div className="min-w-0">
+            <Picker
+              id="course"
+              label="Course"
+              value={d.course}
+              options={COURSES}
+              onChange={(v) =>
+                onChange({
+                  course: v,
+                  courseCustom: v === "Other" ? d.courseCustom : "",
+                })
+              }
+            />
+
+            {d.course === "Other" && (
+              <div className="mt-3">
+                <Field
+                  id="courseCustom"
+                  label="Your Course Name (Optional)"
+                  value={d.courseCustom}
+                  onChange={(v) => onChange({ courseCustom: v })}
+                  placeholder="Enter your course name"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <Picker
+              id="branch"
+              label="Branch"
+              value={d.branch}
+              options={BRANCHES}
+              onChange={(v) =>
+                onChange({
+                  branch: v,
+                  branchCustom: v === "Other" ? d.branchCustom : "",
+                })
+              }
+            />
+
+            {d.branch === "Other" && (
+              <div className="mt-3">
+                <Field
+                  id="branchCustom"
+                  label="Your Branch Name (Optional)"
+                  value={d.branchCustom}
+                  onChange={(v) => onChange({ branchCustom: v })}
+                  placeholder="Enter your branch name"
+                />
+              </div>
+            )}
+          </div>
+
           <div className="col-span-2">
             <Field
               id="faculty"
