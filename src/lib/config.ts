@@ -97,7 +97,7 @@ export function courseHeading(d: PageData): string {
     .toUpperCase();
 }
 
-const STORAGE_KEY = "lu-practical-file:v1";
+const STORAGE_KEY = "front-page:v1";
 
 export function loadStored(): PageData | null {
   try {
@@ -131,7 +131,7 @@ export function saveStored(d: PageData) {
   }
 }
 
-const LOGO_KEY = "lu-practical-file:logo";
+const LOGO_KEY = "practical-file:logo";
 
 export function loadLogo(): string | null {
   try {
