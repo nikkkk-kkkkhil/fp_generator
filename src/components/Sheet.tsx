@@ -24,7 +24,17 @@ function Blank({ w = "44mm", color = BLANK }: { w?: string; color?: string }) {
   );
 }
 
-function Lines({ text, w, color, style }: { text: string; w: string; color?: string; style?: React.CSSProperties }) {
+function Lines({
+  text,
+  w,
+  color,
+  style,
+}: {
+  text: string;
+  w: string;
+  color?: string;
+  style?: React.CSSProperties;
+}) {
   if (!text.trim()) return <Blank w={w} />;
   return <span style={{ color, ...style }}>{text}</span>;
 }
@@ -77,27 +87,31 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
         }}
       >
         {/* ── A. emblem + faculty + course ─────────────────────────── */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          
-<div style={{ width: "100%", marginBottom: "3mm" }}>
-  <FitText
-    base={27}
-    min={18}
-    style={{
-      fontFamily: COND,
-      fontWeight: 700,
-      textAlign: "center",
-      letterSpacing: "0.12em",
-      textTransform: "uppercase",
-      color: INK,
-    }}
-  >
-    UNIVERSITY OF LUCKNOW
-  </FitText>
-</div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ width: "100%", marginBottom: "3mm" }}>
+            <FitText
+              base={27}
+              min={18}
+              style={{
+                fontFamily: COND,
+                fontWeight: 700,
+                textAlign: "center",
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                color: INK,
+              }}
+            >
+              {d.universityName}
+            </FitText>
+          </div>
 
-<Crest size={174} logo={logo} />
-
+          <Crest size={174} logo={logo} />
 
           <div style={{ marginTop: "7mm", width: "100%" }}>
             <FitText
@@ -137,7 +151,14 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
         <div style={{ flex: "0 0 auto", flexGrow: 0.7 }} />
 
         {/* ── B. practical file details ────────────────────────────── */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            width: "100%",
+          }}
+        >
           <FitText
             base={17}
             min={11}
@@ -158,7 +179,12 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
               <FitText
                 base={20}
                 min={12}
-                style={{ fontFamily: BODY, fontWeight: 700, textAlign: "center", color: INK }}
+                style={{
+                  fontFamily: BODY,
+                  fontWeight: 700,
+                  textAlign: "center",
+                  color: INK,
+                }}
               >
                 {d.labName}
               </FitText>
@@ -181,21 +207,23 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
             </FitText>
           </div>
 
-          <div style={{ marginTop: "4mm", width: "100%" }}>
-            <FitText
-              base={18}
-              min={11}
-              style={{
-                fontFamily: BODY,
-                fontWeight: 400,
-                textAlign: "center",
-                letterSpacing: "0.1em",
-                color: INK,
-              }}
-            >
-              {d.subjectCode.trim() ? d.subjectCode : <Blank w="40mm" />}
-            </FitText>
-          </div>
+          {d.subjectCode.trim() ? (
+            <div style={{ marginTop: "4mm", width: "100%" }}>
+              <FitText
+                base={18}
+                min={11}
+                style={{
+                  fontFamily: BODY,
+                  fontWeight: 400,
+                  textAlign: "center",
+                  letterSpacing: "0.1em",
+                  color: INK,
+                }}
+              >
+                {d.subjectCode}
+              </FitText>
+            </div>
+          ) : null}
         </div>
 
         <div style={{ flex: "1 1 auto" }} />
@@ -207,7 +235,12 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
               <FitText
                 base={21}
                 min={13}
-                style={{ fontFamily: DISPLAY, fontWeight: 700, textAlign: "left", color: INK }}
+                style={{
+                  fontFamily: DISPLAY,
+                  fontWeight: 700,
+                  textAlign: "left",
+                  color: INK,
+                }}
               >
                 Submitted to –
               </FitText>
@@ -215,7 +248,12 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
                 <FitText
                   base={18}
                   min={11}
-                  style={{ fontFamily: BODY, fontWeight: 400, textAlign: "left", color: INK }}
+                  style={{
+                    fontFamily: BODY,
+                    fontWeight: 400,
+                    textAlign: "left",
+                    color: INK,
+                  }}
                 >
                   <Lines text={d.teacherName} w="52mm" />
                 </FitText>
@@ -226,7 +264,12 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
               <FitText
                 base={21}
                 min={13}
-                style={{ fontFamily: DISPLAY, fontWeight: 700, textAlign: "right", color: INK }}
+                style={{
+                  fontFamily: DISPLAY,
+                  fontWeight: 700,
+                  textAlign: "right",
+                  color: INK,
+                }}
               >
                 Submitted by –
               </FitText>
@@ -234,7 +277,12 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
                 <FitText
                   base={20}
                   min={11}
-                  style={{ fontFamily: BODY, fontWeight: 700, textAlign: "right", color: RED }}
+                  style={{
+                    fontFamily: BODY,
+                    fontWeight: 700,
+                    textAlign: "right",
+                    color: RED,
+                  }}
                 >
                   <Lines text={d.studentName} w="52mm" color={RED} />
                 </FitText>

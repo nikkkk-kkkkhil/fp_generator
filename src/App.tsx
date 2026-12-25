@@ -13,14 +13,13 @@ import {
   type PageData,
 } from "./lib/config";
 import { exportPdf, printSheet } from "./lib/pdf";
-import lu_logo from "./assets/LU_Logo-JPG_100220.jpg";
 
 const SHEET_W = 793.7; // 210mm @96dpi
 const SHEET_H = 1122.5; // 297mm @96dpi
 
 export default function App() {
   const [d, setD] = useState<PageData>(() => loadStored() ?? DEFAULTS);
-  const [logo, setLogo] = useState<string | null>(() => loadLogo() ?? lu_logo);
+  const [logo, setLogo] = useState<string | null>(() => loadLogo());
   const [busy, setBusy] = useState(false);
   const [pressing, setPressing] = useState(false);
   const [status, setStatus] = useState("Live preview");
@@ -106,14 +105,14 @@ export default function App() {
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div className="min-w-0">
               <p className="font-cond text-[11px] font-semibold uppercase tracking-[0.34em] text-[#8b1a1a]">
-                University of Lucknow · Examination Stationery
+                    Examination Stationery
               </p>
               <h1 className="mt-1.5 font-cond text-[clamp(30px,6.2vw,62px)] font-bold uppercase leading-[0.94] tracking-[0.03em] text-[#111]">
-                LU Practical File Generator
+                Practical File Generator
               </h1>
             </div>
             <p className="max-w-[36ch] border-l-2 border-[#8b1a1a] pl-4 font-body text-[13px] italic leading-relaxed text-[#55504a] sm:text-[14.5px]">
-              Create Your University of Lucknow Practical File Cover Page in Seconds.
+              Create Your Practical File Cover Page in Seconds.
             </p>
           </div>
         </div>

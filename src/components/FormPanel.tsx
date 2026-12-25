@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { BRANCHES, COURSES, SEMESTERS, YEARS, suggestSession, type PageData } from "../lib/config";
+import {
+  BRANCHES,
+  COURSES,
+  suggestSession,
+  type PageData,
+} from "../lib/config";
 
 type Props = {
   d: PageData;
@@ -44,7 +49,11 @@ function Field({
         spellCheck={false}
         onChange={(e) => onChange(e.target.value)}
       />
-      {hint ? <span className="mt-1 block font-cond text-[10px] uppercase tracking-[0.14em] text-[#a9a294]">{hint}</span> : null}
+      {hint ? (
+        <span className="mt-1 block font-cond text-[10px] uppercase tracking-[0.14em] text-[#a9a294]">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -67,7 +76,12 @@ function Picker({
       <label htmlFor={id} className="lbl mb-1.5">
         {label}
       </label>
-      <select id={id} className="field" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select
+        id={id}
+        className="field"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
@@ -78,10 +92,18 @@ function Picker({
   );
 }
 
-function SectionTitle({ children, n }: { children: React.ReactNode; n: string }) {
+function SectionTitle({
+  children,
+  n,
+}: {
+  children: React.ReactNode;
+  n: string;
+}) {
   return (
     <div className="mb-3 mt-7 flex items-baseline gap-3">
-      <span className="font-cond text-[11px] font-bold tracking-[0.2em] text-[#8b1a1a]">{n}</span>
+      <span className="font-cond text-[11px] font-bold tracking-[0.2em] text-[#8b1a1a]">
+        {n}
+      </span>
       <span className="font-cond text-[12px] font-semibold uppercase tracking-[0.22em] text-[#55504a]">
         {children}
       </span>
@@ -94,7 +116,9 @@ export function FormPanel(p: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const { d, onChange } = p;
 
-  const branchOptions = BRANCHES.includes(d.branch) ? BRANCHES : [d.branch, ...BRANCHES];
+  const branchOptions = BRANCHES.includes(d.branch)
+    ? BRANCHES
+    : [d.branch, ...BRANCHES];
 
   return (
     <form
@@ -105,7 +129,9 @@ export function FormPanel(p: Props) {
     >
       <div>
         <div className="flex items-baseline justify-between gap-3 border-b border-[#ddd8cc] pb-3">
-          <h2 className="font-cond text-[13px] font-bold uppercase tracking-[0.26em] text-[#111]">Enter your details</h2>
+          <h2 className="font-cond text-[13px] font-bold uppercase tracking-[0.26em] text-[#111]">
+            Enter your details
+          </h2>
           <button
             type="button"
             onClick={p.onEdit}
@@ -114,6 +140,16 @@ export function FormPanel(p: Props) {
             Edit details
           </button>
         </div>
+
+        <SectionTitle n="00">Institution</SectionTitle>
+
+        <Field
+          id="universityName"
+          label="University / College Name"
+          value={d.universityName}
+          onChange={(v) => onChange({ universityName: v })}
+          placeholder="UNIVERSITY OF LUCKNOW"
+        />
 
         <SectionTitle n="01">Student</SectionTitle>
         <div className="grid grid-cols-2 gap-x-4 gap-y-4">
@@ -134,11 +170,18 @@ export function FormPanel(p: Props) {
             placeholder="23105101001"
           />
           <Field
+            id="batch"
+            label="Batch"
+            value={d.batch}
+            onChange={(v) => onChange({ batch: v })}
+            placeholder="P"
+          />
+          <Field
             id="section"
-            label="Section / Batch"
+            label="Section"
             value={d.section}
             onChange={(v) => onChange({ section: v })}
-            placeholder="P"
+            placeholder="2"
           />
         </div>
 
@@ -161,7 +204,9 @@ export function FormPanel(p: Props) {
                 type="button"
                 onClick={() => onChange({ fileType: t })}
                 className={`flex-1 px-2 py-2 font-cond text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                  d.fileType === t ? "bg-[#111] text-white" : "bg-transparent text-[#55504a] hover:bg-[#e6e1d6]"
+                  d.fileType === t
+                    ? "bg-[#111] text-white"
+                    : "bg-transparent text-[#55504a] hover:bg-[#e6e1d6]"
                 }`}
                 aria-pressed={d.fileType === t}
               >
@@ -198,15 +243,19 @@ export function FormPanel(p: Props) {
 
         <SectionTitle n="04">Course</SectionTitle>
         <div className="grid grid-cols-2 gap-x-4 gap-y-4">
-          <Picker id="course" label="Course" value={d.course} options={COURSES} onChange={(v) => onChange({ course: v })} />
-          <Picker id="branch" label="Branch" value={d.branch} options={branchOptions} onChange={(v) => onChange({ branch: v })} />
-          <Picker id="year" label="Year" value={d.year} options={YEARS} onChange={(v) => onChange({ year: v })} />
           <Picker
-            id="semester"
-            label="Semester"
-            value={d.semester}
-            options={SEMESTERS}
-            onChange={(v) => onChange({ semester: v })}
+            id="course"
+            label="Course"
+            value={d.course}
+            options={COURSES}
+            onChange={(v) => onChange({ course: v })}
+          />
+          <Picker
+            id="branch"
+            label="Branch"
+            value={d.branch}
+            options={branchOptions}
+            onChange={(v) => onChange({ branch: v })}
           />
           <div className="col-span-2">
             <Field
@@ -237,7 +286,9 @@ export function FormPanel(p: Props) {
                   type="button"
                   onClick={() => onChange({ template: t })}
                   className={`flex-1 px-1 py-[7px] font-cond text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    d.template === t ? "bg-[#111] text-white" : "bg-transparent text-[#55504a] hover:bg-[#e6e1d6]"
+                    d.template === t
+                      ? "bg-[#111] text-white"
+                      : "bg-transparent text-[#55504a] hover:bg-[#e6e1d6]"
                   }`}
                   aria-pressed={d.template === t}
                 >
@@ -251,7 +302,11 @@ export function FormPanel(p: Props) {
         <div className="mt-5">
           <span className="lbl mb-1.5">University Logo</span>
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => fileRef.current?.click()} className="btn btn-ghost px-3! py-2! text-[12px]!">
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="btn btn-ghost px-3! py-2! text-[12px]!"
+            >
               Upload logo
             </button>
             {p.logo ? (
@@ -263,9 +318,17 @@ export function FormPanel(p: Props) {
                 Use drawn crest
               </button>
             ) : (
-              <span className="font-body text-[12px] italic text-[#8c8578]">default seal in use</span>
+              <span className="font-body text-[12px] italic text-[#8c8578]">
+                default seal in use
+              </span>
             )}
-            {p.logo ? <img src={p.logo} alt="" className="h-9 w-9 border border-[#ddd8cc] object-contain" /> : null}
+            {p.logo ? (
+              <img
+                src={p.logo}
+                alt=""
+                className="h-9 w-9 border border-[#ddd8cc] object-contain"
+              />
+            ) : null}
           </div>
           <input
             ref={fileRef}
@@ -280,8 +343,8 @@ export function FormPanel(p: Props) {
         </div>
 
         <p className="mt-5 border-t border-dashed border-[#ddd8cc] pt-3 font-body text-[12px] leading-relaxed italic text-[#8c8578]">
-          Sample details are loaded so the preview looks right — replace them with your own. Everything you type stays
-          in this browser only.
+          Sample details are loaded so the preview looks right — replace them
+          with your own. Everything you type stays in this browser only.
         </p>
       </div>
 
@@ -290,7 +353,12 @@ export function FormPanel(p: Props) {
           {p.busy ? "Generating…" : "Generate Front Page"}
         </button>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <button type="button" className="btn btn-ghost" onClick={p.onPdf} disabled={p.busy}>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={p.onPdf}
+            disabled={p.busy}
+          >
             Download PDF
           </button>
           <button type="button" className="btn btn-ghost" onClick={p.onPrint}>
