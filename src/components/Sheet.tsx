@@ -126,7 +126,7 @@ export function Sheet({ d, logo }: { d: PageData; logo: string | null }) {
                 color: INK,
               }}
             >
-              {d.faculty || "Faculty"}
+              {d.faculty || null}
             </FitText>
           </div>
 
