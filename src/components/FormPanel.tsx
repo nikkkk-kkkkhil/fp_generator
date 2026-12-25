@@ -174,7 +174,7 @@ export function FormPanel(p: Props) {
             label="Batch"
             value={d.batch}
             onChange={(v) => onChange({ batch: v })}
-            placeholder="P"
+            placeholder="P2"
           />
           <Field
             id="section"
